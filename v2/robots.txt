@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /send.php
+Disallow: /config.php
+Disallow: /leads/
+Disallow: /thanks.html
+
+Sitemap: https://example.ru/sitemap.xml

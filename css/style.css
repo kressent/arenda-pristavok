@@ -27,7 +27,30 @@ button, input, select { font:inherit; color:inherit; }
 .logo { font:800 22px/1 var(--head); letter-spacing:-.5px; background:var(--bg); padding:10px 16px; border-radius:999px; }
 .logo span span, .foot .logo span { color:var(--accent); }
 .nav { display:flex; gap:28px; font-weight:500; font-size:15px; background:rgba(15,17,21,.85); padding:10px 18px; border-radius:999px; }
-.nav a:hover, .foot-nav a:hover { color:var(--accent); }
+.nav { align-items:center; }
+.nav a:hover, .foot-nav a:hover, .dd-btn:hover, .dd.is-open .dd-btn { color:var(--accent); }
+
+/* ---------- выпадающий «Каталог» (список строится из data/catalog.json) ---------- */
+.dd { position:relative; }
+.dd-btn { display:inline-flex; align-items:center; gap:6px; background:none; border:0; padding:0; cursor:pointer; font-weight:500; font-size:15px; transition:color .2s; }
+.dd-chev { transition:transform .25s ease; }
+.dd.is-open .dd-chev { transform:rotate(180deg); }
+/* невидимый мостик, чтобы меню не закрывалось, пока мышь идёт от кнопки к списку */
+.dd::after { content:''; position:absolute; left:-20px; right:-20px; top:100%; height:22px; display:none; }
+.dd.is-open::after { display:block; }
+.dd-panel { position:absolute; left:-18px; top:calc(100% + 18px); z-index:20; width:340px; padding:8px; border-radius:22px;
+  background:#121419; border:1px solid rgba(255,255,255,.07); box-shadow:0 18px 48px rgba(0,0,0,.6);
+  opacity:0; transform:translateY(-8px); visibility:hidden; pointer-events:none;
+  transition:opacity .22s ease, transform .22s ease, visibility 0s linear .22s; }
+.dd.is-open .dd-panel { opacity:1; transform:none; visibility:visible; pointer-events:auto; transition:opacity .22s ease, transform .22s ease, visibility 0s; }
+.dd-list li a { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; font-size:15px; transition:background .18s, color .18s; }
+.dd-list li a:hover, .dd-list li a:focus-visible { background:rgba(255,255,255,.06); color:var(--ink); outline:none; }
+.dd-name { font-weight:700; }
+.dd-gta { font-size:11px; font-weight:800; letter-spacing:.04em; color:var(--accent); border:1px solid currentColor; border-radius:999px; padding:1px 7px; white-space:nowrap; }
+.dd-price { margin-left:auto; color:var(--muted); font-size:14px; white-space:nowrap; }
+.dd-all { display:flex; justify-content:space-between; margin-top:4px; padding:12px 12px 8px; border-top:1px solid var(--line); font-size:14px; font-weight:700; color:var(--accent); }
+.dd-all:hover { color:var(--ink); }
+.card.is-picked { border-color:var(--accent); box-shadow:0 0 0 3px rgba(255,106,43,.25); }
 .h-right { margin-left:auto; display:flex; align-items:center; gap:18px; }
 .phone { font-weight:700; font-size:16px; white-space:nowrap; }
 .msg { display:flex; gap:8px; }
@@ -37,10 +60,13 @@ button, input, select { font:inherit; color:inherit; }
 
 /* ---------- первый экран ---------- */
 .hero { position:relative; min-height:760px; overflow:hidden; }
-.hero-img { position:absolute; left:0; top:0; bottom:0; width:58%; border-radius:0 0 40px 0; overflow:hidden; }
-.hero-img img { width:100%; height:100%; object-fit:cover; object-position:15% center; }
-.hero .wrap { position:relative; display:flex; justify-content:flex-end; padding-top:150px; padding-bottom:70px; }
-.hero-text { width:520px; }
+.hero-img { position:absolute; inset:0; border-radius:0 0 40px 40px; overflow:hidden;
+  background:radial-gradient(70% 60% at 30% 70%, rgba(255,106,43,.22), transparent 70%), linear-gradient(160deg,#1a1d24,#0b0c10); }
+.hero-img img { width:100%; height:100%; object-fit:cover; object-position:70% center; }
+/* затемнение слева под текст */
+.hero-img::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(15,17,21,.92) 0%, rgba(15,17,21,.7) 34%, rgba(15,17,21,0) 62%), linear-gradient(0deg, rgba(15,17,21,.55), transparent 30%); }
+.hero .wrap { position:relative; display:flex; justify-content:flex-start; padding-top:170px; padding-bottom:90px; }
+.hero-text { width:560px; }
 .eyebrow { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:18px; }
 h1 { font:800 54px/1.04 var(--head); letter-spacing:-1.5px; }
 h1 em { font-style:normal; color:var(--accent); }
@@ -57,23 +83,21 @@ h1 em { font-style:normal; color:var(--accent); }
 .btn-ghost:hover { color:var(--accent); }
 .note { margin-top:18px; font-size:14px; color:var(--muted); }
 
-/* ---------- лента игр ---------- */
-.games { padding:46px 0 52px; }
-.g-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
-.num { font:500 13px/1.4 var(--text); letter-spacing:.14em; color:var(--muted); text-transform:uppercase; }
-.marquee { overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
-.track { display:flex; gap:14px; width:max-content; animation:scroll 40s linear infinite; }
-.marquee:hover .track, .marquee:focus-within .track { animation-play-state:paused; }
-.tile { width:190px; flex:none; aspect-ratio:3/4; border-radius:20px; padding:16px; display:flex; flex-direction:column; justify-content:flex-end; color:#fff; position:relative; overflow:hidden; }
-.tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
-.tile:has(img)::after { content:''; position:absolute; inset:40% 0 0; background:linear-gradient(transparent, rgba(0,0,0,.75)); z-index:0; }
-.tile span, .tile small { position:relative; z-index:1; text-shadow:0 2px 8px rgba(0,0,0,.6); }
-.tile span { font:800 17px/1.15 var(--head); }
-.tile small { opacity:.85; font-size:13px; margin-top:4px; }
-.t1 { background:linear-gradient(160deg,#2c7a3f,#0d3b1d); } .t2 { background:linear-gradient(160deg,#a3121a,#2a0507); }
-.t3 { background:linear-gradient(160deg,#c8202f,#1b2a7a); } .t4 { background:linear-gradient(160deg,#3a4a5c,#101820); }
-.t5 { background:linear-gradient(160deg,#d98b2b,#6b2f7a); } .t6 { background:linear-gradient(160deg,#5aa63c,#5a3b20); }
-@keyframes scroll { to { transform:translateX(-50%); } }
+/* ---------- лента жанров ---------- */
+.genres { padding:88px 0 96px; }
+.g-rail { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.genre { position:relative; aspect-ratio:4/5; border-radius:22px; overflow:hidden; isolation:isolate; background:linear-gradient(160deg,#2a2f3a,#0d0f13); }
+.genre img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+.genre::after { content:''; position:absolute; inset:45% 0 0; background:linear-gradient(transparent, rgba(6,7,9,.92)); z-index:-1; }
+.genre:hover img { transform:scale(1.06); }
+.genre p span { white-space:nowrap; }
+.genre-txt { position:absolute; left:18px; right:18px; bottom:16px; }
+.genre h3 { font:800 21px/1.15 var(--head); letter-spacing:-.3px; }
+.genre p { margin-top:6px; font-size:13px; line-height:1.4; color:rgba(242,239,233,.78); }
+.g-racing { background:linear-gradient(160deg,#c2185b,#1a0f2e); } .g-football { background:linear-gradient(160deg,#2c7a3f,#0d1f12); }
+.g-shooter { background:linear-gradient(160deg,#b4521c,#1c0f08); } .g-fighting { background:linear-gradient(160deg,#a3121a,#2a0b3d); }
+.g-adventure { background:linear-gradient(160deg,#2d6a5a,#0c1a16); } .g-horror { background:linear-gradient(160deg,#5c0f18,#0a0a0c); }
+.g-kids { background:linear-gradient(160deg,#3f5bd8,#5a2a8a); } .g-coop { background:linear-gradient(160deg,#6b2f9a,#141030); }
 
 /* ---------- в комплекте ---------- */
 .kit { background:var(--bg2); }
@@ -244,7 +268,7 @@ body.check .ph { outline:2px dashed #ffd23f; outline-offset:2px; background-colo
 
 /* ---------- планшет ---------- */
 @media (max-width:1100px) {
-  .nav { display:none; }
+  .nav > a { display:none; }
   .hero-text { width:460px; }
   h1 { font-size:46px; }
   .how-grid, .contacts-grid { grid-template-columns:1fr; }
@@ -264,8 +288,16 @@ body.check .ph { outline:2px dashed #ffd23f; outline-offset:2px; background-colo
   .top .logo { font-size:18px; padding:8px 0; background:none; }
   .msg { gap:6px; } .msg a { width:34px; height:34px; } .h-right { gap:0; }
   .hero { min-height:0; display:flex; flex-direction:column; }
-  .hero-img { position:relative; width:100%; height:300px; order:2; border-radius:0; }
-  .hero-img img { object-position:18% center; }
+  .hero-img { position:relative; inset:auto; width:100%; height:auto; aspect-ratio:16/9; order:2; border-radius:0; }
+  .hero-img::after { background:linear-gradient(180deg, rgba(15,17,21,.6), transparent 30%); }
+  .hero-img.no-img { display:none; }
+  .hero-img img { object-position:center; }
+  .top .wrap { position:relative; }
+  .nav { background:none; padding:0; }
+  .dd { position:static; }
+  .dd::after { display:none !important; }
+  .dd-btn { font-size:15px; font-weight:700; padding:8px 2px; }
+  .dd-panel { left:12px; right:12px; width:auto; top:60px; }
   .hero .wrap { padding-top:86px; padding-bottom:26px; }
   .hero-text { width:100%; }
   h1 { font-size:34px; letter-spacing:-.8px; }
@@ -274,8 +306,11 @@ body.check .ph { outline:2px dashed #ffd23f; outline-offset:2px; background-colo
   .cta { flex-wrap:wrap; margin-top:22px; } .cta .btn { width:100%; }
   .note { display:none; }
 
-  .games { padding:30px 0; }
-  .tile { width:130px; padding:12px; border-radius:16px; } .tile span { font-size:13px; } .tile small { font-size:12px; }
+  .genres { padding:48px 0 56px; }
+  .g-rail { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -20px; padding:0 20px 6px; scroll-padding:0 20px; scrollbar-width:none; overscroll-behavior-x:contain; }
+  .g-rail::-webkit-scrollbar { display:none; }
+  .genre { flex:0 0 66%; scroll-snap-align:start; border-radius:18px; }
+  .genre h3 { font-size:19px; }
 
   .kit .wrap { grid-template-columns:1fr 1fr; column-gap:16px; }
   .kit .it, .kit .it:first-child { padding:20px 0; border-left:0; border-top:1px solid var(--line); }
@@ -341,7 +376,7 @@ body.check .ph { outline:2px dashed #ffd23f; outline-offset:2px; background-colo
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior:auto; }
-  .track { animation:none; }
-  .marquee { overflow-x:auto; }
+  .dd-panel, .dd.is-open .dd-panel, .dd-chev, .genre img { transition:none; }
+  .genre:hover img { transform:none; }
   .reveal { opacity:1; transform:none; transition:none; }
 }

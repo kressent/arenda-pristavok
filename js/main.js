@@ -48,17 +48,13 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- Лента игр: дублируем карточки, чтобы прокрутка шла по кругу без рывка ---------- */
-  document.querySelectorAll('.track').forEach(function (track) {
-    var tiles = Array.prototype.slice.call(track.children);
-    tiles.forEach(function (tile) {
-      var copy = tile.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      track.appendChild(copy);
-    });
-    // скорость не зависит от числа игр: ~4 секунды на карточку
-    track.style.animationDuration = Math.max(20, tiles.length * 4) + 's';
-  });
+  /* ---------- Закреплённая шапка (вариант 2): фон появляется после начала прокрутки ---------- */
+  var topBar = document.querySelector('.top[data-sticky]');
+  if (topBar) {
+    var onScroll = function () { topBar.classList.toggle('is-scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 
   /* ---------- Окно «Перезвоните мне» ---------- */
   var openModalEl = null;
@@ -156,11 +152,30 @@
     return card;
   }
 
+  /* Выпадающий «Каталог» в шапке: те же видимые приставки, ссылка ведёт к карточке */
+  function buildMenus(items) {
+    document.querySelectorAll('[data-dd] .dd-list').forEach(function (ul) {
+      ul.textContent = '';
+      items.forEach(function (it) {
+        var li = el('li');
+        var a = el('a');
+        a.href = '#console-' + it.id;
+        a.setAttribute('data-pick', 'console-' + it.id);
+        a.appendChild(el('span', 'dd-name', it.name));
+        if (it.gta6) a.appendChild(el('span', 'dd-gta', '+ GTA 6'));
+        a.appendChild(el('span', 'dd-price', 'от ' + rub(it.price_from) + ' ₽'));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+    });
+  }
+
   function renderCatalog(list) {
     var items = (Array.isArray(list) ? list : []).filter(function (it) {
       return it && it.visible !== false && it.name && Number(it.price_from) > 0;
     });
     if (!items.length) throw new Error('empty catalog');
+    buildMenus(items);
     cardsBox.textContent = '';
     items.forEach(function (it) { cardsBox.appendChild(makeCard(it)); });
 
@@ -193,6 +208,51 @@
         if (msg) msg.textContent = 'Каталог не загрузился. Обновите страницу или напишите нам — подскажем по наличию и ценам.';
       });
   }
+
+  /* ---------- Выпадающее меню: наведение на компьютере, тап на телефоне, клавиатура ---------- */
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  document.querySelectorAll('[data-dd]').forEach(function (dd) {
+    var btn = dd.querySelector('.dd-btn');
+    var panel = dd.querySelector('.dd-panel');
+    var timer = null, byHover = false;
+    function links() { return Array.prototype.slice.call(panel.querySelectorAll('a')); }
+    function setOpen(on) {
+      clearTimeout(timer);
+      dd.classList.toggle('is-open', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (!on) byHover = false;
+    }
+    function isOpen() { return dd.classList.contains('is-open'); }
+    dd.addEventListener('mouseenter', function () { if (!canHover.matches) return; if (!isOpen()) byHover = true; setOpen(true); });
+    dd.addEventListener('mouseleave', function () { if (!canHover.matches) return; timer = setTimeout(function () { setOpen(false); }, 160); });
+    btn.addEventListener('click', function () {
+      if (byHover && isOpen()) { byHover = false; return; } // открыли наведением — клик меню не закрывает
+      setOpen(!isOpen());
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); var l = links(); if (l[0]) l[0].focus(); }
+    });
+    panel.addEventListener('keydown', function (e) {
+      var l = links(), i = l.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); l[(i + 1) % l.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0) btn.focus(); else l[i - 1].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); l[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); l[l.length - 1].focus(); }
+    });
+    dd.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) timer = setTimeout(function () { if (!dd.contains(document.activeElement)) setOpen(false); }, 0); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setOpen(false); });
+    panel.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      setOpen(false);
+      var id = a.getAttribute('data-pick');
+      var card = id && document.getElementById(id);
+      if (!card) return;
+      card.classList.add('is-picked', 'is-in');
+      setTimeout(function () { card.classList.remove('is-picked'); }, 1800);
+    });
+  });
 
   /* Кнопка в карточке — выбираем эту приставку в форме брони */
   document.addEventListener('click', function (e) {
@@ -365,7 +425,7 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
     window.__revealIO = io;
-    document.querySelectorAll('.card, .step, .how-photo, .term, .book-panel, .map').forEach(function (el) {
+    document.querySelectorAll('.card, .step, .how-photo, .term, .book-panel, .map, [data-reveal]').forEach(function (el) {
       if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('reveal'); io.observe(el); }
     });
   }

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ЗАГЛУШКИ: всё, что нужно заменить, перечислено в README.md. Быстрая проверка: откройте страницу с ?check в адресе — заглушки подсветятся. -->
+<title>Аренда игровых приставок PlayStation и Xbox в Москве — ИграйДома</title>
+<meta name="description" content="Аренда игровых приставок в Москве: PlayStation 5, PS4 Pro, Xbox Series X. Сотни игр уже установлены, два геймпада в комплекте. Доставка по Москве.">
+<link rel="canonical" href="https://example.ru/">
+<meta name="theme-color" content="#06080a">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ИграйДома">
+<meta property="og:title" content="Аренда PlayStation 5 в Москве — привезём сегодня">
+<meta property="og:description" content="Сотни игр уже на приставке, два геймпада в комплекте. Доставка по Москве.">
+<meta property="og:url" content="https://example.ru/">
+<meta property="og:image" content="https://example.ru/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-v2.webp" as="image" type="image/webp" imagesrcset="img/hero-v2-1200.webp 1200w, img/hero-v2.webp 1672w" imagesizes="100vw">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+  // Номер счётчика Яндекс Метрики — вписать сюда (только цифры, в кавычках). Пусто — Метрика не грузится.
+  // Счётчик загружается только после «Принять» на плашке cookie. Цель «lead» — только после успешной отправки формы.
+  var YM_COUNTER = '';
+</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+
+<header class="top" data-sticky><div class="wrap">
+  <a class="logo" href="#top" aria-label="ИграйДома — на главную"><span class="ph">Играй<span>Дома</span></span></a>
+  <nav class="nav" aria-label="Разделы">
+    <div class="dd" data-dd>
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-catalog">Каталог <svg class="dd-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <!-- Список приставок подставляется сам из data/catalog.json (только visible: true). Здесь ничего не править. -->
+      <div class="dd-panel" id="dd-catalog"><ul class="dd-list"></ul><a class="dd-all" href="#catalog">Весь каталог <span aria-hidden="true">→</span></a></div>
+    </div><a href="#games">Игры</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+  </nav>
+  <div class="h-right">
+    <a class="phone ph" href="tel:+79000000000">+7 (900) 000-00-00</a>
+    <div class="msg" aria-label="Мессенджеры">
+      <a class="ph" href="https://t.me/USERNAME" target="_blank" rel="noopener" title="Telegram" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24" fill="#229ED9" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 5.6c.3-1.3-.5-1.9-1.4-1.3z"/></svg></a>
+      <a class="ph" href="https://wa.me/79000000000" target="_blank" rel="noopener" title="WhatsApp" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
+      <a class="ph" href="https://max.ru/USERNAME" target="_blank" rel="noopener" title="MAX" aria-label="Написать в MAX"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#1f5cff"/><path d="M7 16V8l5 5 5-5v8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top">
+  <!-- ГЛАВНАЯ КАРТИНКА: img/hero-v2.webp (16:9) и уменьшенная img/hero-v2-1200.webp для телефона. Нет файла — остаётся тёмный градиент. -->
+  <div class="hero-img">
+    <img src="img/hero-v2.webp" srcset="img/hero-v2-1200.webp 1200w, img/hero-v2.webp 1672w" sizes="100vw" width="1672" height="941" alt="" fetchpriority="high" onerror="this.parentNode.classList.add('no-img');this.remove()">
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span><span class="ph">Москва</span> · доставка и самовывоз</span></div>
+      <h1>Аренда игровых приставок <em>PlayStation и&nbsp;Xbox</em> в&nbsp;Москве</h1>
+      <p class="sub">Приставка, два геймпада и сотни игр уже установлены. Привезём домой или заберёте сами у&nbsp;м.&nbsp;Водный стадион.</p>
+      <div class="cta">
+        <a class="btn" href="#book" data-source="Первый экран">Забронировать</a>
+        <a class="btn-line" href="#callback" data-modal="callback" data-source="Первый экран">Перезвоните мне</a>
+      </div>
+    </div>
+    <ul class="adv">
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>от <span id="min-price">300 ₽</span></b> в&nbsp;сутки</span></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b class="ph">700+ игр</b> уже на&nbsp;приставке</span></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Доставка</b> по&nbsp;Москве</span></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Без залога</b> только документы</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cat" id="catalog"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <div><div class="num">Каталог</div><h2>Выберите приставку</h2></div>
+    <p class="sec-note">Цена за&nbsp;сутки: чем дольше аренда, тем дешевле. <span class="gta-note">+ GTA 6</span> — у&nbsp;Xbox Series и PS5.</p>
+  </div>
+  <!-- КАРТОЧКИ строятся из файла data/catalog.json (README, раздел «Каталог»). Здесь ничего не править. -->
+  <div class="cards" id="cards" aria-live="polite">
+    <p class="cards-msg" id="cards-msg">Загружаем каталог…</p>
+  </div>
+  <noscript><p class="cards-msg">Чтобы увидеть каталог, включите JavaScript — или позвоните нам, подскажем по наличию и ценам.</p></noscript>
+</div></section>
+
+<section class="kit" id="kit"><div class="wrap kit-grid">
+  <figure class="kit-photo" data-reveal>
+    <picture><source srcset="img/kit.webp" type="image/webp"><img src="img/kit.jpg" width="1200" height="800" alt="Приставка, два геймпада, павербанк и кейс для перевозки" loading="lazy"></picture>
+  </figure>
+  <div class="kit-copy" data-reveal>
+    <div class="num">Что в комплекте</div>
+    <h2>Всё, чтобы начать играть сразу</h2>
+    <ul class="kit-list">
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6l-.6 5.9A3 3 0 0 0 5 18c1 0 1.9-.5 2.4-1.3L8.5 15h7l1.1 1.7A3 3 0 0 0 19 18a3 3 0 0 0 3-3.5l-.7-5.9A4 4 0 0 0 17.3 5z"/></svg><div><b>2 геймпада</b><span>заряжены на 100%</span></div></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg><div><b>Сотни игр</b><span>уже скачаны, ждать не нужно</span></div></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M21 21v-2M3 5V3M4 9a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1zM7 5V3"/></svg><div><b>HDMI и питание</b><span>подключите к любому телевизору</span></div></li>
+      <li class="ph"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M7 10l-1 2h3l-1 2"/></svg><div><b>Павербанк</b><span>не нужно сидеть у розетки</span></div></li>
+      <li class="ph"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg><div><b>Кейс</b><span>удобно забрать и вернуть</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="prep" id="prep"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <div><div class="num">Перед каждой арендой</div><h2>Приставка приезжает как новая</h2></div>
+  </div>
+  <div class="prep-grid">
+    <div class="prep-it" data-reveal><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10.6l-5 3.6 1.9 5.8L12 16.5 7.1 20l1.9-5.8-5-3.6 6.1-1.8z"/></svg><h3>Чистим</h3><p>Протираем приставку и геймпады, продуваем от пыли.</p></div>
+    <div class="prep-it" data-reveal><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><h3>Заряжаем</h3><p>Геймпады — на 100%, чтобы играть сразу.</p></div>
+    <div class="prep-it" data-reveal><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><h3>Проверяем</h3><p>Включаем, запускаем игры, ставим обновления.</p></div>
+  </div>
+</div></section>
+
+<section class="genres" id="games" data-reveal aria-labelledby="genres-title"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="num">Во что поиграть</div><h2 id="genres-title">Игры на&nbsp;любой вкус <span>— уже установлены</span></h2></div>
+    <a class="btn-ghost" href="#faq-games">Все <span class="ph">700</span> игр</a>
+  </div>
+  <!--
+    ЛЕНТА ЖАНРОВ. Одна карточка = один жанр. Картинка — img/genres/<имя>.webp (вертикальная, примерно 4:5).
+    Под жанром — 2–3 популярные игры, только названия (без логотипов и обложек). Названия подтвердить у заказчика: что реально установлено.
+    Нет картинки — карточка показывает цветной фон.
+  -->
+  <ul class="g-rail">
+    <li class="genre g-racing"><img src="img/genres/racing.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Гонки</h3><p class="ph"><span>Gran Turismo 7</span> · <span>Forza Horizon 5</span> · <span>Need for Speed Unbound</span></p></div></li>
+    <li class="genre g-football"><img src="img/genres/football.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Футбол</h3><p class="ph"><span>EA Sports FC 25</span> · <span>eFootball</span></p></div></li>
+    <li class="genre g-shooter"><img src="img/genres/shooter.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Шутеры</h3><p class="ph"><span>Call of Duty: Black Ops 6</span> · <span>Battlefield 2042</span></p></div></li>
+    <li class="genre g-fighting"><img src="img/genres/fighting.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Файтинги</h3><p class="ph"><span>Mortal Kombat 1</span> · <span>Tekken 8</span> · <span>Street Fighter 6</span></p></div></li>
+    <li class="genre g-adventure"><img src="img/genres/adventure.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Приключения</h3><p class="ph"><span>Spider-Man 2</span> · <span>God of War Ragnarök</span> · <span>Hogwarts Legacy</span></p></div></li>
+    <li class="genre g-horror"><img src="img/genres/horror.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Хорроры</h3><p class="ph"><span>Resident Evil 4</span> · <span>The Last of Us Part I</span></p></div></li>
+    <li class="genre g-kids"><img src="img/genres/kids.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Для детей</h3><p class="ph"><span>Minecraft</span> · <span>LEGO Star Wars</span> · <span>Sackboy</span></p></div></li>
+    <li class="genre g-coop"><img src="img/genres/coop.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>На двоих</h3><p class="ph"><span>It Takes Two</span> · <span>Overcooked! 2</span> · <span>Split Fiction</span></p></div></li>
+  </ul>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <div><div class="num">Как это работает</div><h2>Четыре шага до&nbsp;первой катки</h2></div>
+  </div>
+  <ol class="steps">
+      <li class="step"><span class="step-n">01</span><h3>Выбираете</h3><p>Приставку и даты — на сайте или в мессенджере. Подскажем, что взять под ваши любимые игры.</p></li>
+      <li class="step"><span class="step-n">02</span><h3>Привозим</h3><p>Курьер привезёт комплект <span class="ph">[когда: в день заказа / к удобному времени]</span> и покажет, как подключить к телевизору.</p></li>
+      <li class="step"><span class="step-n">03</span><h3>Играете</h3><p>Хоть всю ночь. Нужно ещё пару дней — напишите, продлим, если приставка свободна.</p></li>
+      <li class="step"><span class="step-n">04</span><h3>Забираем</h3><p>Приедем в удобное время, вместе проверим комплект и заберём.</p></li>
+    </ol>
+</div></section>
+
+<section class="terms" id="terms"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <div><div class="num">Условия аренды</div><h2>Всё, что важно знать до&nbsp;заказа</h2></div>
+    <a class="btn-line" href="#book">Выбрать даты</a>
+  </div>
+  <dl class="terms-grid">
+    <div class="term term-big"><dt>Срок</dt><dd class="ph">[от 1 суток]</dd><p class="ph">[Чем дольше аренда, тем дешевле сутки — условия заказчика]</p></div>
+    <div class="term"><dt>Залог</dt><dd>Без залога</dd><p>Залог не берём. Только проверяем документы.</p></div>
+    <div class="term"><dt>Доставка по Москве</dt><dd>Привезём</dd><p class="ph">[Цена доставки и куда возите — в пределах МКАД, за МКАД]</p></div>
+    <div class="term"><dt>Самовывоз</dt><dd>м.&nbsp;Водный стадион</dd><p>Москва, ул.&nbsp;Выборгская,&nbsp;9. <span class="ph">[Часы, нужно ли звонить заранее]</span></p></div>
+    <div class="term"><dt>Документы</dt><dd>Проверим перед арендой</dd><p class="ph">[Какие документы нужны: паспорт, возраст, договор — уточнить у заказчика]</p></div>
+    <div class="term"><dt>Оплата</dt><dd class="ph">[при получении]</dd><p class="ph">[Наличные, карта, перевод]</p></div>
+  </dl>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap faq-grid">
+  <div class="faq-side" data-reveal>
+    <div class="num">Вопросы</div>
+    <h2>Частые вопросы</h2>
+    <p class="faq-note">Не нашли ответ? Напишите — ответим в мессенджере.</p>
+    <div class="faq-msg">
+      <a class="chip ph" href="https://t.me/USERNAME" target="_blank" rel="noopener">Telegram</a>
+      <a class="chip ph" href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="chip ph" href="https://max.ru/USERNAME" target="_blank" rel="noopener">MAX</a>
+    </div>
+  </div>
+  <div class="faq-list">
+    <details open>
+      <summary>Нужен ли залог?</summary>
+      <p>Нет, залог не берём. Перед арендой только проверяем документы.</p>
+    </details>
+    <details>
+      <summary>Какие документы нужны для аренды?</summary>
+      <p>Документы проверяем перед арендой. <span class="ph">[Какие именно: паспорт, возраст, договор при получении — уточнить у заказчика.]</span></p>
+    </details>
+    <details>
+      <summary>Сколько стоит доставка и как быстро привезёте?</summary>
+      <p>Да, привезём по Москве. Можно и забрать самому: Москва, м.&nbsp;Водный стадион, ул.&nbsp;Выборгская,&nbsp;9. <span class="ph">[Цена доставки в пределах МКАД и за МКАД, за сколько часов привозите, часы доставки.]</span></p>
+    </details>
+    <details id="faq-games">
+      <summary>Какие игры уже установлены?</summary>
+      <p>На приставке уже скачаны <span class="ph">[700+]</span> игр — ничего не нужно покупать и ждать загрузки. Популярные — в ленте жанров выше. <span class="ph">[Полный список: ссылка или «пришлём в мессенджере».]</span></p>
+    </details>
+    <details>
+      <summary>Подойдёт ли мой телевизор?</summary>
+      <p>Подойдёт любой телевизор или монитор с разъёмом HDMI. Картинка в 4K будет, если телевизор поддерживает 4K. <span class="ph">[HDMI-кабель в комплекте — подтвердить.]</span></p>
+    </details>
+    <details>
+      <summary>Нужен ли интернет?</summary>
+      <p>Для игры вдвоём на одном диване интернет не нужен. Для игры по сети с друзьями нужен Wi-Fi. <span class="ph">[Уточнить у заказчика: нужен ли интернет для игр из подписки.]</span></p>
+    </details>
+    <details>
+      <summary>Можно продлить аренду?</summary>
+      <p>Да, напишите нам до конца срока. Если приставку никто не ждёт, продлим без лишних встреч. <span class="ph">[Условия продления заказчика.]</span></p>
+    </details>
+    <details>
+      <summary>Что будет, если сломается геймпад или приставка?</summary>
+      <p class="ph">[Ответ заказчика: что считается поломкой, кто платит, как заменяете.]</p>
+    </details>
+  </div>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+  <div class="book-panel" data-reveal>
+    <div class="book-copy">
+      <div class="num">Бронь</div>
+      <h2>Забронируйте приставку на&nbsp;свои даты</h2>
+      <p>Оставьте телефон — перезвоним, сверим даты и адрес доставки.</p>
+      <ul class="calm">
+        <li>Перезвоним за <span class="ph">[10 минут]</span> в <span class="ph">[10:00–22:00]</span></li>
+        <li><span class="ph">[Без предоплаты]</span></li>
+        <li>Даты можно поменять одним сообщением</li>
+      </ul>
+      <a class="book-phone ph" href="tel:+79000000000">+7 (900) 000-00-00</a>
+    </div>
+    <form class="form js-form" action="send.php" method="post" data-form-name="Бронь" novalidate>
+      <div class="f-row">
+        <label class="f-field"><span>Имя</span><input name="name" type="text" autocomplete="given-name" maxlength="100" placeholder="Как к вам обращаться" required></label>
+        <label class="f-field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="18" placeholder="+7 (___) ___-__-__" required></label>
+      </div>
+      <label class="f-field"><span>Приставка</span>
+        <select name="console" id="console-select">
+          <!-- список приставок подставляется из data/catalog.json -->
+          <option value="Пока не знаю">Пока не знаю, подскажите</option>
+        </select>
+      </label>
+      <div class="f-row dates">
+        <label class="f-field"><span>С какого дня</span><input name="date_from" type="date"></label>
+        <label class="f-field"><span>По какой день</span><input name="date_to" type="date"></label>
+      </div>
+      <label class="hp" aria-hidden="true">Сайт <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <label class="agree"><input name="agree" type="checkbox" value="1" required>
+        <span>Даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a> и ознакомлен с <a href="privacy.html" target="_blank">политикой обработки данных</a></span></label>
+      <button class="btn btn-full" type="submit">Забронировать</button>
+      <p class="form-error" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+</div></section>
+
+<section class="contacts" id="contacts"><div class="wrap contacts-grid">
+  <div data-reveal>
+    <div class="num">Контакты</div>
+    <h2>Где мы</h2>
+    <dl class="c-list">
+      <div><dt>Телефон</dt><dd><a class="ph" href="tel:+79000000000">+7 (900) 000-00-00</a></dd></div>
+      <div><dt>Самовывоз</dt><dd>Москва, ул.&nbsp;Выборгская,&nbsp;9 <span class="c-metro">м.&nbsp;Водный стадион</span></dd></div>
+      <div><dt>Часы работы</dt><dd class="ph">[ежедневно, 10:00–22:00]</dd></div>
+      <div><dt>Почта</dt><dd><a class="ph" href="mailto:mail@example.ru">[mail@example.ru]</a></dd></div>
+    </dl>
+    <div class="faq-msg">
+      <a class="chip ph" href="https://t.me/USERNAME" target="_blank" rel="noopener">Telegram</a>
+      <a class="chip ph" href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="chip ph" href="https://max.ru/USERNAME" target="_blank" rel="noopener">MAX</a>
+    </div>
+  </div>
+  <div class="map ph" id="map" data-reveal>
+    <!-- КАРТА: замените этот блок кодом виджета Яндекс Карт (README, раздел «Карта»). -->
+    <div class="map-ph">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <p>Здесь будет Яндекс Карта с точкой самовывоза</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot-top">
+    <a class="logo ph" href="#top">Играй<span>Дома</span></a>
+    <nav class="foot-nav" aria-label="Разделы внизу"><a href="#catalog">Каталог</a><a href="#games">Игры</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+    <a class="phone ph" href="tel:+79000000000">+7 (900) 000-00-00</a>
+  </div>
+  <div class="foot-bottom">
+    <p class="ph">[ИП Фамилия Имя Отчество / самозанятый Фамилия И. О.] · ИНН [000000000000] · [ОГРНИП 000000000000000]</p>
+    <p><a href="privacy.html">Политика обработки персональных данных</a> · <a href="consent.html">Согласие на обработку данных</a></p>
+    <p>© <span id="year">2026</span> <span class="ph">ИграйДома</span>. Сайт не связан с Sony и Microsoft; PlayStation и Xbox — их товарные знаки.</p>
+  </div>
+</div></footer>
+
+<!-- Нижняя кнопка на телефоне -->
+<div class="mbar" id="mbar" aria-hidden="true">
+  <a class="btn" href="#book" tabindex="-1">Забронировать</a>
+  <a class="mbar-call ph" href="tel:+79000000000" tabindex="-1" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+</div>
+
+<!-- Окно «Перезвоните мне» -->
+<div class="modal" id="callback" role="dialog" aria-modal="true" aria-labelledby="cb-title" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-win">
+    <button class="modal-x" type="button" data-close aria-label="Закрыть">×</button>
+    <h2 id="cb-title">Перезвоним и всё расскажем</h2>
+    <p class="modal-sub">Подскажем, какую приставку взять, и сверим даты.</p>
+    <form class="form js-form" action="send.php" method="post" data-form-name="Перезвоните мне" novalidate>
+      <input type="hidden" name="source" value="">
+      <label class="f-field"><span>Имя</span><input name="name" type="text" autocomplete="given-name" maxlength="100" required></label>
+      <label class="f-field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="18" placeholder="+7 (___) ___-__-__" required></label>
+      <label class="hp" aria-hidden="true">Сайт <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <label class="agree"><input name="agree" type="checkbox" value="1" required>
+        <span>Даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a> и ознакомлен с <a href="privacy.html" target="_blank">политикой обработки данных</a></span></label>
+      <button class="btn btn-full" type="submit">Жду звонка</button>
+      <p class="form-error" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Плашка cookie -->
+<div class="cookie" id="cookie" role="region" aria-label="Уведомление о cookie" hidden>
+  <p>Мы используем cookie и Яндекс Метрику, чтобы понимать, как работает сайт. Подробнее — в <a href="privacy.html">политике</a>.</p>
+  <div class="cookie-btns"><button class="cookie-ok" type="button" id="cookie-ok">Принять</button><button class="cookie-no" type="button" id="cookie-no">Отказаться</button></div>
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

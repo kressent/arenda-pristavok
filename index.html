@@ -26,7 +26,7 @@
 
 <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero.webp" as="image" type="image/webp">
+<link rel="preload" href="img/hero-v1.webp" as="image" type="image/webp" imagesrcset="img/hero-v1-1200.webp 1200w, img/hero-v1.webp 1672w" imagesizes="100vw">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 
@@ -42,7 +42,11 @@
 <header class="top"><div class="wrap">
   <a class="logo" href="#top" aria-label="ИграйДома — на главную"><span class="ph">Играй<span>Дома</span></span></a>
   <nav class="nav" aria-label="Разделы">
-    <a href="#catalog">Каталог</a><a href="#how">Как это работает</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+    <div class="dd" data-dd>
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-catalog">Каталог <svg class="dd-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <!-- Список приставок подставляется сам из data/catalog.json (только visible: true). Здесь ничего не править. -->
+      <div class="dd-panel" id="dd-catalog"><ul class="dd-list"></ul><a class="dd-all" href="#catalog">Весь каталог <span aria-hidden="true">→</span></a></div>
+    </div><a href="#how">Как это работает</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
   </nav>
   <div class="h-right">
     <a class="phone ph" href="tel:+79000000000">+7 (900) 000-00-00</a>
@@ -56,14 +60,14 @@
 
 <main id="main">
 <section class="hero" id="top">
-  <picture class="hero-img">
-    <source srcset="img/hero.webp" type="image/webp">
-    <img src="img/hero.jpg" width="1536" height="1024" alt="Двое друзей на диване азартно играют в приставку" fetchpriority="high">
-  </picture>
+  <!-- ГЛАВНАЯ КАРТИНКА: img/hero-v1.webp (16:9) и уменьшенная img/hero-v1-1200.webp для телефона. Нет файла — остаётся тёмный градиент. -->
+  <div class="hero-img">
+    <img src="img/hero-v1.webp" srcset="img/hero-v1-1200.webp 1200w, img/hero-v1.webp 1672w" sizes="100vw" width="1672" height="941" alt="Двое играют в приставку на диване перед большим телевизором" fetchpriority="high" onerror="this.parentNode.classList.add('no-img');this.remove()">
+  </div>
   <div class="wrap"><div class="hero-text">
-    <div class="eyebrow">Аренда PlayStation 5 · <span class="ph">Москва</span></div>
-    <h1><span class="ph">700</span> игр на&nbsp;вашем диване — <em class="ph">привезём сегодня</em></h1>
-    <p class="sub">EA FC, Mortal Kombat, «Человек-паук» и ещё сотни игр уже на приставке. Привезём PS5 с двумя геймпадами, без залога.</p>
+    <div class="eyebrow">PlayStation и Xbox · <span class="ph">Москва</span></div>
+    <h1>Аренда игровых приставок <em>PlayStation и&nbsp;Xbox</em> в&nbsp;Москве</h1>
+    <p class="sub">Два геймпада и сотни игр уже на приставке. Привезём домой или заберёте сами у&nbsp;м.&nbsp;Водный стадион. Без залога.</p>
     <div class="pills">
       <span class="pill">от <b id="min-price">300 ₽</b> в сутки</span>
       <span class="pill ph"><b>700+</b> игр уже установлено</span>
@@ -77,26 +81,26 @@
   </div></div>
 </section>
 
-<section class="games" aria-labelledby="games-title"><div class="wrap">
-  <div class="g-head"><h2 class="num" id="games-title">ВО ЧТО ПОИГРАТЬ</h2><a class="btn-ghost" href="#faq-games">Все <span class="ph">700</span> игр</a></div>
-  <div class="marquee"><div class="track" id="games-track">
-    <!--
-      ЛЕНТА ИГР. Одна карточка = одна игра. Порядок здесь = порядок в ленте. Повторять карточки не нужно — лента сама идёт по кругу.
-      Чтобы поставить обложку: положите файл в img/games/ (например img/games/ea-fc.jpg, 600×800) и добавьте внутрь карточки строку
-        <img src="img/games/ea-fc.jpg" alt="" width="600" height="800" loading="lazy">
-      Пока картинки нет — карточка показывает цветной фон (классы t1–t6). Подробно — img/games/README.md.
-    -->
-    <div class="tile t1"><span>EA Sports FC</span><small>футбол на двоих</small></div>
-    <div class="tile t2"><span>Mortal Kombat 1</span><small>файтинг</small></div>
-    <div class="tile t3"><span>Marvel’s Spider-Man 2</span><small>приключения</small></div>
-    <div class="tile t4"><span>Gran Turismo 7</span><small>гонки</small></div>
-    <div class="tile t5"><span>It Takes Two</span><small>для пары</small></div>
-    <div class="tile t6"><span>Minecraft</span><small>для детей</small></div>
-    <div class="tile t2"><span>Tekken 8</span><small>файтинг</small></div>
-    <div class="tile t4"><span>God of War Ragnarök</span><small>приключения</small></div>
-    <div class="tile t1"><span>Ведьмак 3</span><small>ролевая</small></div>
-    <div class="tile t3"><span>Hogwarts Legacy</span><small>приключения</small></div>
-  </div></div>
+<section class="genres" id="games" aria-labelledby="genres-title"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="num">ВО ЧТО ПОИГРАТЬ</div><h2 id="genres-title">Игры на&nbsp;любой вкус <span>— уже установлены</span></h2></div>
+    <a class="btn-ghost" href="#faq-games">Все <span class="ph">700</span> игр</a>
+  </div>
+  <!--
+    ЛЕНТА ЖАНРОВ. Одна карточка = один жанр. Картинка — img/genres/<имя>.webp (вертикальная, примерно 4:5).
+    Под жанром — 2–3 популярные игры, только названия (без логотипов и обложек). Названия подтвердить у заказчика: что реально установлено.
+    Нет картинки — карточка показывает цветной фон.
+  -->
+  <ul class="g-rail">
+    <li class="genre g-racing"><img src="img/genres/racing.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Гонки</h3><p class="ph"><span>Gran Turismo 7</span> · <span>Forza Horizon 5</span> · <span>Need for Speed Unbound</span></p></div></li>
+    <li class="genre g-football"><img src="img/genres/football.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Футбол</h3><p class="ph"><span>EA Sports FC 25</span> · <span>eFootball</span></p></div></li>
+    <li class="genre g-shooter"><img src="img/genres/shooter.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Шутеры</h3><p class="ph"><span>Call of Duty: Black Ops 6</span> · <span>Battlefield 2042</span></p></div></li>
+    <li class="genre g-fighting"><img src="img/genres/fighting.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Файтинги</h3><p class="ph"><span>Mortal Kombat 1</span> · <span>Tekken 8</span> · <span>Street Fighter 6</span></p></div></li>
+    <li class="genre g-adventure"><img src="img/genres/adventure.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Приключения</h3><p class="ph"><span>Spider-Man 2</span> · <span>God of War Ragnarök</span> · <span>Hogwarts Legacy</span></p></div></li>
+    <li class="genre g-horror"><img src="img/genres/horror.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Хорроры</h3><p class="ph"><span>Resident Evil 4</span> · <span>The Last of Us Part I</span></p></div></li>
+    <li class="genre g-kids"><img src="img/genres/kids.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>Для детей</h3><p class="ph"><span>Minecraft</span> · <span>LEGO Star Wars</span> · <span>Sackboy</span></p></div></li>
+    <li class="genre g-coop"><img src="img/genres/coop.webp" alt="" width="406" height="458" loading="lazy" onerror="this.remove()"><div class="genre-txt"><h3>На двоих</h3><p class="ph"><span>It Takes Two</span> · <span>Overcooked! 2</span> · <span>Split Fiction</span></p></div></li>
+  </ul>
 </div></section>
 
 <section class="kit" aria-label="Что в комплекте"><div class="wrap">
@@ -177,7 +181,7 @@
     </details>
     <details id="faq-games">
       <summary>Какие игры уже установлены?</summary>
-      <p>На приставке уже скачаны <span class="ph">[700+]</span> игр — ничего не нужно покупать и ждать загрузки. Популярные — в ленте «Во что поиграть» выше. <span class="ph">[Полный список: ссылка или «пришлём в мессенджере».]</span></p>
+      <p>На приставке уже скачаны <span class="ph">[700+]</span> игр — ничего не нужно покупать и ждать загрузки. Популярные — в ленте жанров выше. <span class="ph">[Полный список: ссылка или «пришлём в мессенджере».]</span></p>
     </details>
     <details>
       <summary>Подойдёт ли мой телевизор?</summary>
