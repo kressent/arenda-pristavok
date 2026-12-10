@@ -1,0 +1,82 @@
+[
+  {
+    "id": "xbox-series-x",
+    "name": "Xbox Series X",
+    "gta6": true,
+    "price_from": 500,
+    "price_to": 850,
+    "visible": true,
+    "image": "img/consoles/xbox-series-x.webp",
+    "kit": ["Приставка Xbox Series X", "2 геймпада", "HDMI-кабель и кабель питания", "Игры уже установлены"]
+  },
+  {
+    "id": "xbox-series-s",
+    "name": "Xbox Series S",
+    "gta6": true,
+    "price_from": 400,
+    "price_to": 600,
+    "visible": true,
+    "image": "img/consoles/xbox-series-s.webp",
+    "kit": ["Приставка Xbox Series S", "2 геймпада", "HDMI-кабель и кабель питания", "Игры уже установлены"]
+  },
+  {
+    "id": "xbox-one-x",
+    "name": "Xbox One X",
+    "gta6": false,
+    "price_from": 400,
+    "price_to": 600,
+    "visible": true,
+    "image": "img/consoles/xbox-one-x.webp",
+    "kit": ["Приставка Xbox One X", "2 геймпада", "HDMI-кабель и кабель питания", "Игры уже установлены"]
+  },
+  {
+    "id": "xbox-one-s",
+    "name": "Xbox One S",
+    "gta6": false,
+    "price_from": 300,
+    "price_to": 500,
+    "visible": true,
+    "image": "img/consoles/xbox-one-s.webp",
+    "kit": ["Приставка Xbox One S", "2 геймпада", "HDMI-кабель и кабель питания", "Игры уже установлены"]
+  },
+  {
+    "id": "ps5-pro",
+    "name": "PlayStation 5 Pro",
+    "gta6": true,
+    "price_from": 700,
+    "price_to": 1100,
+    "visible": true,
+    "image": "img/consoles/ps5-pro.webp",
+    "kit": ["Приставка PlayStation 5 Pro", "2 геймпада DualSense", "HDMI-кабель и кабель питания", "Игры уже установлены"]
+  },
+  {
+    "id": "ps5-slim",
+    "name": "PlayStation 5 Slim",
+    "gta6": true,
+    "price_from": 500,
+    "price_to": 850,
+    "visible": true,
+    "image": "img/consoles/ps5-slim.webp",
+    "kit": ["Приставка PlayStation 5 Slim", "2 геймпада DualSense", "HDMI-кабель и кабель питания", "Игры уже установлены"]
+  },
+  {
+    "id": "ps4-pro",
+    "name": "PlayStation 4 Pro",
+    "gta6": false,
+    "price_from": 400,
+    "price_to": 600,
+    "visible": true,
+    "image": "img/consoles/ps4-pro.webp",
+    "kit": ["Приставка PlayStation 4 Pro", "2 геймпада DualShock 4", "HDMI-кабель и кабель питания", "Игры уже установлены"]
+  },
+  {
+    "id": "ps4-slim",
+    "name": "PlayStation 4 Slim",
+    "gta6": false,
+    "price_from": 300,
+    "price_to": 500,
+    "visible": true,
+    "image": "img/consoles/ps4-slim.webp",
+    "kit": ["Приставка PlayStation 4 Slim", "2 геймпада DualShock 4", "HDMI-кабель и кабель питания", "Игры уже установлены"]
+  }
+]
