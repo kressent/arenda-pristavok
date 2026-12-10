@@ -306,6 +306,8 @@
       data.append('page', location.href);
       data.append('elapsed', String(Math.round((Date.now() - pageOpenedAt) / 1000)));
 
+      // демо-версия на github.io: сервера нет — сразу показываем страницу «Спасибо»
+      if (/github\.io$/.test(location.hostname)) { location.href = 'thanks.html'; return; }
       button.disabled = true;
       fetch(form.getAttribute('action') || 'send.php', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
         .then(function (res) { return res.json().catch(function () { return { ok: false }; }); })
