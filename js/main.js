@@ -278,25 +278,39 @@
   });
 
   /* ---------- Маска телефона +7 (___) ___-__-__ ---------- */
-  function formatPhone(value) {
+  // Цифры номера без кода страны, без обрезки
+  function phoneDigits(value) {
     var v = value.trim();
-    var d;
-    if (/^\+7/.test(v)) {
-      var rest = v.slice(2).replace(/\D/g, '');
-      if (rest.length >= 11 && /^[78]/.test(rest)) rest = rest.slice(1); // вставили полный номер 8900… или 7900…
-      d = '7' + rest;
-    } else d = v.replace(/\D/g, '');
-    if (!d) return '';
-    if (d[0] === '8') d = '7' + d.slice(1);
-    if (d[0] !== '7') d = '7' + d;
-    d = d.slice(0, 11);
-    var out = '+7';
-    if (d.length > 1) out += ' (' + d.slice(1, 4);
-    if (d.length >= 4) out += ')';
-    if (d.length > 4) out += ' ' + d.slice(4, 7);
-    if (d.length > 7) out += '-' + d.slice(7, 9);
-    if (d.length > 9) out += '-' + d.slice(9, 11);
+    var d = (/^\+7/.test(v) ? v.slice(2) : v).replace(/\D/g, '');
+    // Код страны набрали ещё раз после «+7» (89…, 79…) или вставили номер целиком: 8 (916)…, +7 916…
+    if (/^[78]9/.test(d)) return d.slice(1);
+    if (d.length >= 11 && /^[78][3-9]/.test(d)) return d.slice(1); // 11-я цифра: городской номер набрали с восьмёркой (8 495…)
+    return d;
+  }
+  function formatPhone(value) {
+    var d = phoneDigits(value).slice(0, 10);
+    if (!d) return /^\s*\+7/.test(value) ? '+7 ' : '';
+    var out = '+7 (' + d.slice(0, 3);
+    if (d.length >= 3) out += ')';
+    if (d.length > 3) out += ' ' + d.slice(3, 6);
+    if (d.length > 6) out += '-' + d.slice(6, 8);
+    if (d.length > 8) out += '-' + d.slice(8, 10);
     return out;
+  }
+  // Подставляем номер с маской и возвращаем курсор к той же цифре: правка в середине не должна уносить его в конец
+  function applyPhone(input) {
+    var before = input.value;
+    var pos = input.selectionStart;
+    var after = formatPhone(before);
+    input.value = after;
+    if (pos == null || pos >= before.length || document.activeElement !== input) return;
+    var right = before.slice(pos).replace(/\D/g, '').length;
+    var all = phoneDigits(before).length;
+    var left = Math.max(0, all - right);
+    var i = 4, n = 0;
+    while (n < left && i < after.length) { if (/\d/.test(after[i])) n++; i++; }
+    i = Math.min(i, after.length);
+    input.setSelectionRange(i, i);
   }
   document.querySelectorAll('input[type="tel"]').forEach(function (input) {
     input.addEventListener('input', function () {
@@ -304,7 +318,7 @@
       if (before.length < (input.dataset.prev || '').length && /[\s()\-]$/.test(input.dataset.prev || '')) {
         input.dataset.prev = before; return; // пользователь стирает скобку или дефис — не мешаем
       }
-      input.value = formatPhone(before);
+      applyPhone(input);
       input.dataset.prev = input.value;
     });
     input.addEventListener('focus', function () {
